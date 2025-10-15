@@ -1,0 +1,47 @@
+<div class="text-center mb-5">
+  <h1 class="display-4 text-success fw-bold">Bienvenue sur RuralGo</h1>
+  <p class="lead">Le service solidaire et local qui redonne vie à nos campagnes</p>
+  <%= link_to "Découvrir le concept", concept_path, class: "btn btn-success btn-lg mt-3" %>
+</div>
+
+<div class="row g-4">
+  <!-- Carte Service du quotidien -->
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body text-center">
+        <h5 class="card-title text-success fw-bold">Services du quotidien</h5>
+        <p class="card-text">Accédez facilement à des services utiles près de chez vous.</p>
+        <%= link_to "Voir les services", services_path, class: "btn btn-outline-success" %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carte Conciergerie -->
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body text-center">
+        <h5 class="card-title text-success fw-bold">Conciergerie Rurale</h5>
+        <p class="card-text">Un accompagnement humain pour vos démarches et besoins locaux.</p>
+        <%= link_to "Découvrir", conciergerie_path, class: "btn btn-outline-success" %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carte Solidarité -->
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body text-center">
+        <h5 class="card-title text-success fw-bold">Solidarité & échanges</h5>
+        <p class="card-text">Partagez vos talents, aidez ou échangez vos services.</p>
+        <%= link_to "En savoir plus", concept_path + "#echange", class: "btn btn-outline-success" %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="text-center mt-5">
+  <h3 class="text-success fw-bold">Vous souhaitez rejoindre l’aventure ?</h3>
+  <p>Inscrivez-vous gratuitement et devenez Ruronaute solidaire ou utilisateur.</p>
+  <%= link_to "Rejoindre RuralGo", "#", class: "btn btn-success btn-lg" %>
+</div>
+

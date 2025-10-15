@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>RuralGo</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="bg-light">
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="<%= root_path %>">RuralGo</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><%= link_to "Accueil", root_path, class: "nav-link" %></li>
+            <li class="nav-item"><%= link_to "Concept", concept_path, class: "nav-link" %></li>
+            <li class="nav-item"><%= link_to "Services", services_path, class: "nav-link" %></li>
+            <li class="nav-item"><%= link_to "Conciergerie", conciergerie_path, class: "nav-link" %></li>
+            <li class="nav-item"><%= link_to "Prendre RDV", rdv_path, class: "nav-link" %></li>
+
+            <% if user_signed_in? %>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                  <%= current_user.name %>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                  <li><%= link_to "Mon profil", edit_user_registration_path, class: "dropdown-item" %></li>
+                  <li>
+                    <%= button_to "Déconnexion", destroy_user_session_path, method: :delete, class: "dropdown-item" %>
+                  </li>
+                </ul>
+              </li>
+            <% else %>
+              <li class="nav-item"><%= link_to "Connexion", new_user_session_path, class: "nav-link" %></li>
+              <li class="nav-item"><%= link_to "Rejoindre", new_user_registration_path, class: "btn btn-light text-success ms-2" %></li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <div class="container my-5">
+      <%= yield %>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light text-center py-4 mt-5 border-top">
+      <p>© 2025 RuralGo. Tous droits réservés.</p>
+    </footer>
+
+    <%= javascript_include_tag "application", "data-turbo-track": "reload" %>
+  </body>
+</html>
+
+
+
