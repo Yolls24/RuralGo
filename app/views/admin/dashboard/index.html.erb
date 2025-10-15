@@ -1,0 +1,33 @@
+<div class="container mt-5">
+  <h1 class="text-success fw-bold mb-4">👑 Tableau de bord administrateur</h1>
+
+  <div class="row text-center">
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm border-success">
+        <div class="card-body">
+          <h5 class="card-title text-success">Utilisateurs</h5>
+          <p class="display-6 fw-bold"><%= @users_count %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm border-primary">
+        <div class="card-body">
+          <h5 class="card-title text-primary">Rendez-vous</h5>
+          <p class="display-6 fw-bold"><%= @appointments_count %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm border-warning">
+        <div class="card-body">
+          <h5 class="card-title text-warning">Demandes de service</h5>
+          <p class="display-6 fw-bold"><%= @service_requests_count %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
