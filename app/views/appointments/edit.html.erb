@@ -1,0 +1,50 @@
+<div class="container mt-5">
+  <h1 class="mb-4 text-success fw-bold">✏️ Modifier mon rendez-vous</h1>
+
+  <% if @appointment.errors.any? %>
+    <div class="alert alert-danger">
+      <h5>⚠️ Veuillez corriger les erreurs suivantes :</h5>
+      <ul>
+        <% @appointment.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: @appointment, local: true do |form| %>
+    <div class="mb-3">
+      <%= form.label :date, "Date & Heure", class: "form-label" %>
+      <%= form.datetime_local_field :date, value: @appointment.date&.strftime("%Y-%m-%dT%H:%M"), class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :location, "Lieu", class: "form-label" %>
+      <%= form.text_field :location, class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :description, "Description", class: "form-label" %>
+      <%= form.text_area :description, class: "form-control", rows: 4, placeholder: "Décrivez votre demande ou besoin..." %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :status, "Statut", class: "form-label" %>
+      <%= form.select :status,
+          options_for_select([["En attente", "pending"], ["Confirmé", "confirmed"], ["Annulé", "canceled"]], @appointment.status),
+          {}, class: "form-select" %>
+    </div>
+
+    <div class="d-flex justify-content-between">
+      <%= link_to "⬅️ Retour", my_appointments_path, class: "btn btn-secondary" %>
+      <%= form.submit "Mettre à jour", class: "btn btn-success" %>
+    </div>
+  <% end %>
+</div>
+
+
+
+
+
+
+
