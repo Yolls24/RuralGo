@@ -1,0 +1,35 @@
+<div class="container mt-5">
+  <h1 class="mb-4 text-success fw-bold">📋 Demandes de service</h1>
+
+  <% if @service_requests.any? %>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Titre</th>
+          <th>Utilisateur</th>
+          <th>Prix</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @service_requests.each do |sr| %>
+          <tr>
+            <td><%= sr.title %></td>
+            <td><%= sr.user.name %></td>
+            <td><%= number_to_currency(sr.price) %></td>
+            <td><%= sr.status.capitalize %></td>
+            <td>
+              <%= link_to "Modifier", edit_admin_service_request_path(sr), class: "btn btn-sm btn-warning" %>
+              <%= link_to "Supprimer", admin_service_request_path(sr), method: :delete, data: { confirm: "Êtes-vous sûr ?" }, class: "btn btn-sm btn-danger" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <div class="alert alert-info">
+      Aucune demande de service pour le moment.
+    </div>
+  <% end %>
+</div>

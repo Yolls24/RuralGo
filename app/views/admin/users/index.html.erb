@@ -1,0 +1,34 @@
+<div class="container mt-5">
+  <h1 class="mb-4 text-success fw-bold">👥 Utilisateurs</h1>
+
+  <% if @users.any? %>
+    <table class="table table-striped">
+      <thead class="table-success">
+        <tr>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Admin</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @users.each do |user| %>
+          <tr>
+            <td><%= user.name %></td>
+            <td><%= user.email %></td>
+            <td><%= user.admin? ? "✅" : "❌" %></td>
+            <td>
+              <%= link_to "Voir", admin_user_path(user), class: "btn btn-outline-primary btn-sm" %>
+              <%= link_to "Modifier", edit_admin_user_path(user), class: "btn btn-outline-warning btn-sm" %>
+              <%= link_to "Supprimer", admin_user_path(user), method: :delete, data: { confirm: "Confirmer la suppression ?" }, class: "btn btn-outline-danger btn-sm" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <div class="alert alert-info">
+      Aucun utilisateur pour le moment.
+    </div>
+  <% end %>
+</div>

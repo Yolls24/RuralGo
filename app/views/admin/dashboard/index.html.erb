@@ -1,33 +1,141 @@
 <div class="container mt-5">
-  <h1 class="text-success fw-bold mb-4">👑 Tableau de bord administrateur</h1>
+  <h1 class="mb-4 text-success fw-bold">📊 Dashboard Admin</h1>
 
-  <div class="row text-center">
+  <div class="row">
+    <!-- Utilisateurs -->
     <div class="col-md-4 mb-3">
-      <div class="card shadow-sm border-success">
+      <div class="card text-center">
         <div class="card-body">
-          <h5 class="card-title text-success">Utilisateurs</h5>
-          <p class="display-6 fw-bold"><%= @users_count %></p>
+          <h5 class="card-title">Utilisateurs</h5>
+          <p class="card-text display-6">
+            <%= link_to @users_count, admin_users_path, class: "text-decoration-none text-dark" %>
+          </p>
         </div>
       </div>
     </div>
 
+    <!-- Rendez-vous -->
     <div class="col-md-4 mb-3">
-      <div class="card shadow-sm border-primary">
+      <div class="card text-center">
         <div class="card-body">
-          <h5 class="card-title text-primary">Rendez-vous</h5>
-          <p class="display-6 fw-bold"><%= @appointments_count %></p>
+          <h5 class="card-title">Rendez-vous</h5>
+          <p class="card-text display-6">
+            <%= link_to @appointments_count, admin_appointments_path, class: "text-decoration-none text-dark" %>
+          </p>
+
+          <% if @appointments_by_status.present? && @appointments_by_status.any? %>
+            <ul class="list-group mt-2">
+              <% @appointments_by_status.each do |status, count| %>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <%= status.capitalize %>
+                  <span class="badge bg-primary rounded-pill"><%= count %></span>
+                  <%= link_to "Voir", admin_appointments_path(status: status), class: "btn btn-sm btn-outline-secondary ms-2" %>
+                </li>
+              <% end %>
+            </ul>
+          <% else %>
+            <div class="alert alert-info mt-2">
+              Aucun rendez-vous pour le moment.
+            </div>
+          <% end %>
         </div>
       </div>
     </div>
 
+    <!-- Demandes de service -->
     <div class="col-md-4 mb-3">
-      <div class="card shadow-sm border-warning">
+      <div class="card text-center">
         <div class="card-body">
-          <h5 class="card-title text-warning">Demandes de service</h5>
-          <p class="display-6 fw-bold"><%= @service_requests_count %></p>
+          <h5 class="card-title">Demandes de service</h5>
+          <p class="card-text display-6">
+            <%= link_to @service_requests_count, admin_service_requests_path, class: "text-decoration-none text-dark" %>
+          </p>
+
+          <% if @service_requests_by_status.present? && @service_requests_by_status.any? %>
+            <ul class="list-group mt-2">
+              <% @service_requests_by_status.each do |status, count| %>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <%= status.capitalize %>
+                  <span class="badge bg-primary rounded-pill"><%= count %></span>
+                  <%= link_to "Voir", admin_service_requests_path(status: status), class: "btn btn-sm btn-outline-secondary ms-2" %>
+                </li>
+              <% end %>
+            </ul>
+          <% else %>
+            <div class="alert alert-info mt-2">
+              Aucune demande de service pour le moment.
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Graphiques -->
+  <div class="row mt-5">
+    <!-- Graphique RDV par statut -->
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Rendez-vous par statut</h5>
+          <canvas id="appointmentsChart" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Graphique Demandes de service par statut -->
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Demandes de service par statut</h5>
+          <canvas id="serviceRequestsChart" height="200"></canvas>
         </div>
       </div>
     </div>
   </div>
 </div>
+
+<!-- Scripts Chart.js -->
+<script>
+  // RDV par statut
+  const appointmentsData = <%= raw @appointments_by_status.to_json %>;
+  const ctxAppointments = document.getElementById('appointmentsChart').getContext('2d');
+  new Chart(ctxAppointments, {
+    type: 'doughnut',
+    data: {
+      labels: Object.keys(appointmentsData).map(s => s.charAt(0).toUpperCase() + s.slice(1)),
+      datasets: [{
+        data: Object.values(appointmentsData),
+        backgroundColor: ['#0d6efd', '#198754', '#ffc107', '#dc3545'],
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom' } }
+    }
+  });
+
+  // Demandes de service par statut
+  const serviceRequestsData = <%= raw @service_requests_by_status.to_json %>;
+  const ctxServices = document.getElementById('serviceRequestsChart').getContext('2d');
+  new Chart(ctxServices, {
+    type: 'doughnut',
+    data: {
+      labels: Object.keys(serviceRequestsData).map(s => s.charAt(0).toUpperCase() + s.slice(1)),
+      datasets: [{
+        data: Object.values(serviceRequestsData),
+        backgroundColor: ['#0d6efd', '#198754', '#ffc107', '#dc3545'],
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom' } }
+    }
+  });
+</script>
+
+
+
+
+
 

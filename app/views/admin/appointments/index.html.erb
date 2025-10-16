@@ -1,0 +1,90 @@
+<div class="container mt-5">
+  <h1 class="mb-4 text-success fw-bold">📅 Mes rendez-vous</h1>
+
+  <!-- Filtres par statut -->
+  <div class="mb-4">
+    <% ["pending", "confirmed", "canceled"].each do |status| %>
+      <% active_class = params[:status] == status ? "btn-success" : "btn-outline-secondary" %>
+      <%= link_to status.capitalize, my_appointments_path(status: status), class: "btn #{active_class} me-2 mb-2" %>
+    <% end %>
+    <% if params[:status].present? %>
+      <%= link_to "Tout", my_appointments_path, class: "btn btn-outline-dark mb-2" %>
+    <% end %>
+  </div>
+
+  <!-- Graphique RDV par statut -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Rendez-vous par statut</h5>
+      <canvas id="userAppointmentsChart" height="150"></canvas>
+    </div>
+  </div>
+
+  <% if @appointments.any? %>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead class="table-success">
+          <tr>
+            <th>Date & Heure</th>
+            <th>Lieu</th>
+            <th>Description</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @appointments.each do |appointment| %>
+            <tr>
+              <td><%= l(appointment.date, format: :long) %></td>
+              <td><%= appointment.location %></td>
+              <td><%= appointment.description %></td>
+              <td>
+                <% badge_class =
+                  case appointment.status
+                  when "pending" then "bg-warning"
+                  when "confirmed" then "bg-success"
+                  when "canceled" then "bg-danger"
+                  else "bg-secondary"
+                  end %>
+                <span class="badge <%= badge_class %>"><%= appointment.status.capitalize %></span>
+              </td>
+              <td>
+                <%= link_to "✏️ Modifier", edit_appointment_path(appointment), class: "btn btn-outline-primary btn-sm" %>
+                <%= button_to "🗑️ Supprimer", appointment_path(appointment),
+                      method: :delete,
+                      data: { confirm: "Confirmer la suppression ?" },
+                      class: "btn btn-outline-danger btn-sm ms-2" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="alert alert-info">
+      Aucun rendez-vous pour le moment.
+    </div>
+  <% end %>
+</div>
+
+<!-- Script Chart.js -->
+<script>
+  const userAppointmentsData = <%= raw @appointments_by_status.to_json %>;
+  const ctxUser = document.getElementById('userAppointmentsChart').getContext('2d');
+
+  new Chart(ctxUser, {
+    type: 'doughnut',
+    data: {
+      labels: Object.keys(userAppointmentsData).map(s => s.charAt(0).toUpperCase() + s.slice(1)),
+      datasets: [{
+        data: Object.values(userAppointmentsData),
+        backgroundColor: ['#ffc107', '#198754', '#dc3545', '#6c757d'],
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom' } }
+    }
+  });
+</script>
+

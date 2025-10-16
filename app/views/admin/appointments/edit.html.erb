@@ -1,0 +1,30 @@
+<div class="container mt-5">
+  <h1 class="mb-4 text-success">✏️ Modifier un rendez-vous</h1>
+
+  <%= form_with model: [:admin, @appointment], local: true do |f| %>
+    <div class="mb-3">
+      <%= f.label :date, "Date & Heure" %>
+      <%= f.datetime_select :date, class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :location, "Lieu" %>
+      <%= f.text_field :location, class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :status, "Statut" %>
+      <%= f.select :status, Appointment::STATUSES.map { |s| [s.capitalize, s] }, {}, class: "form-select" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :description, "Description" %>
+      <%= f.text_area :description, rows: 4, class: "form-control" %>
+    </div>
+
+    <div class="mt-4">
+      <%= f.submit "✅ Mettre à jour", class: "btn btn-success" %>
+      <%= link_to "Annuler", admin_appointments_path, class: "btn btn-secondary ms-2" %>
+    </div>
+  <% end %>
+</div>
