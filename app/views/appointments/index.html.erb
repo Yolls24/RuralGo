@@ -1,0 +1,60 @@
+<div class="container mt-5">
+  <h1 class="mb-4 text-success fw-bold">📋 Mes rendez-vous</h1>
+
+  <% if @appointments.any? %>
+    <table class="table table-striped">
+      <thead class="table-success">
+        <tr>
+          <th>Date & Heure</th>
+          <th>Lieu</th>
+          <th>Description</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @appointments.each do |appointment| %>
+          <tr>
+            <td><%= l(appointment.date, format: :long) %></td>
+            <td><%= appointment.location %></td>
+            <td><%= appointment.description.presence || "-" %></td>
+            <td>
+              <% badge_class =
+                case appointment.status
+                when "pending" then "bg-warning"
+                when "confirmed" then "bg-success"
+                when "canceled" then "bg-danger"
+                else "bg-secondary"
+                end %>
+              <span class="badge <%= badge_class %>">
+                <%= case appointment.status
+                    when "pending" then "En attente"
+                    when "confirmed" then "Confirmé"
+                    when "canceled" then "Annulé"
+                    else "Inconnu"
+                    end %>
+              </span>
+            </td>
+            <td>
+              <%= link_to "✏️ Modifier", edit_appointment_path(appointment), class: "btn btn-outline-primary btn-sm" %>
+              <%= button_to "🗑️ Annuler", appointment_path(appointment),
+                    method: :delete,
+                    data: { confirm: "Confirmer l’annulation ?" },
+                    class: "btn btn-outline-danger btn-sm ms-2" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <div class="alert alert-info" role="alert">
+      Vous n'avez aucun rendez-vous pour le moment.
+    </div>
+  <% end %>
+
+  <%= link_to "➕ Prendre un nouveau rendez-vous", new_appointment_path, class: "btn btn-primary mt-3" %>
+</div>
+
+
+
+
